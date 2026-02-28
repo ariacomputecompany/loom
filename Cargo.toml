@@ -1,0 +1,20 @@
+[package]
+name = "loom"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Runtime-native snapshot, fork, clone, and resume primitives"
+repository = "https://github.com/ariacomputecompany/loom"
+
+[dependencies]
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "signal", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+walkdir = "2"
+thiserror = "2"

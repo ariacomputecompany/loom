@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "loom-e2e",
+  "steps": [
+    {
+      "type": "proc_spawn",
+      "cmd": "bash",
+      "args": [
+        "-lc",
+        "set -euo pipefail; tests/e2e_loom.sh"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "type": "assert_ok",
+      "value": true
+    }
+  ]
+}

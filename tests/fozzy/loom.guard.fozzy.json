@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "loom-guard",
+  "steps": [
+    {
+      "type": "proc_spawn",
+      "cmd": "bash",
+      "args": [
+        "-lc",
+        "set -euo pipefail; rg -q '/api/containers/\\{id\\}/snapshot' src/main.rs; rg -q '/api/containers/\\{id\\}/fork' src/main.rs; rg -q '/api/snapshots/\\{id\\}/clone' src/main.rs; rg -q '/api/containers/\\{id\\}/resume' src/main.rs; rg -q '/api/operations/\\{id\\}' src/main.rs"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "type": "proc_spawn",
+      "cmd": "bash",
+      "args": [
+        "-lc",
+        "set -euo pipefail; rg -q 'pub async fn snapshot_container' src/service.rs; rg -q 'pub async fn fork_container' src/service.rs; rg -q 'pub async fn clone_snapshot' src/service.rs; rg -q 'pub async fn resume_container' src/service.rs"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "type": "proc_spawn",
+      "cmd": "bash",
+      "args": [
+        "-lc",
+        "set -euo pipefail; rg -q 'CREATE TABLE IF NOT EXISTS snapshots' src/store.rs; rg -q 'CREATE TABLE IF NOT EXISTS operations' src/store.rs; rg -q 'CREATE TABLE IF NOT EXISTS containers' src/store.rs"
+      ],
+      "expect_exit": 0
+    },
+    {
+      "type": "assert_ok",
+      "value": true
+    }
+  ]
+}
